@@ -19,9 +19,7 @@
       {% if c.best %}· {% blocktranslate trimmed with points=c.best.points user=c.best.username %}Meilleur score du jour : {{ points }} points ({{ user }}){% endblocktranslate %}{% endif %}</p>
   </div>
   {% if teaser %}
-  <div class="glass glass--{{ teaser.color_key }}" aria-hidden="true">
-    <div class="glass__disc"></div><div class="glass__meniscus"></div><div class="glass__light"></div>
-  </div>
+  <div class="hero__glass">{% include "partials/_stem_glass.html" with color=teaser.color_key %}</div>
   {% endif %}
 </section>
 {% endwith %}

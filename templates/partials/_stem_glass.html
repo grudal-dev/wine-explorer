@@ -1,0 +1,22 @@
+{# Verre à pied vu de profil, rempli de la couleur du vin. Usage : {% include "partials/_stem_glass.html" with color="rouge" %} #}
+<svg class="stem-glass stem-glass--{{ color|default:'rouge' }}" viewBox="0 0 200 320" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="sg-bowl-{{ color|default:'rouge' }}"><path d="M44 20 C40 92 46 150 100 176 C154 150 160 92 156 20 Z"/></clipPath>
+    <linearGradient id="sg-wine-{{ color|default:'rouge' }}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" class="stem-glass__wine-hi"/>
+      <stop offset="1" class="stem-glass__wine-lo"/>
+    </linearGradient>
+  </defs>
+  <ellipse class="stem-glass__shadow" cx="100" cy="306" rx="62" ry="7"/>
+  <g clip-path="url(#sg-bowl-{{ color|default:'rouge' }})">
+    <g class="stem-glass__liquid">
+      <path d="M20 96 Q60 88 100 96 T180 96 V200 H20 Z" fill="url(#sg-wine-{{ color|default:'rouge' }})"/>
+      <ellipse class="stem-glass__surface" cx="100" cy="96" rx="58" ry="5"/>
+    </g>
+  </g>
+  <path class="stem-glass__bowl" d="M44 20 C40 92 46 150 100 176 C154 150 160 92 156 20"/>
+  <path class="stem-glass__rim" d="M44 20 Q100 28 156 20"/>
+  <path class="stem-glass__stem" d="M100 176 V290"/>
+  <path class="stem-glass__foot" d="M54 300 Q100 284 146 300 Q100 306 54 300 Z"/>
+  <path class="stem-glass__shine" d="M58 40 C55 80 58 112 72 136"/>
+</svg>

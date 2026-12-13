@@ -16,7 +16,7 @@ from django.utils.translation import gettext as _
 from .compare import Nose
 
 INK, INK2, INK3 = "#23262F", "#50545E", "#686C75"
-PAPER, RULE, TRACK = "#F8F8F4", "#D4D4CB", "#E7E6DE"
+PAPER, RULE, TRACK = "#FCFAF6", "#DDD5C8", "#E7E6DE"
 A, B = "var(--duel-a)", "var(--duel-b)"
 SANS, SERIF = "Inter, system-ui, sans-serif", "Fraunces, Georgia, serif"
 

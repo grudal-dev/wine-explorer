@@ -14,7 +14,7 @@
      data-node="{% url 'explorer:node' 'X' %}"
      data-focus="{{ focus }}">
 
-  <aside class="explorer__rail" aria-label="{% translate "Réglages du graphe" %}">
+  <aside class="explorer__rail" id="graph-rail" aria-label="{% translate "Réglages du graphe" %}">
     <div class="rail-group">
       <label class="label" for="node-search">{% translate "Trouver une entité" %}</label>
       <div class="combo" data-combo="search">
@@ -103,6 +103,7 @@
     <div class="stage-bar">
       <p id="graph-stats" class="small muted" aria-live="polite">{% translate "Chargement…" %}</p>
       <div class="stage-bar__actions">
+        <a class="btn btn--ghost btn--small stage-bar__filters" href="#graph-rail">{% translate "Filtres" %}</a>
         <button type="button" class="btn btn--ghost btn--small" id="btn-unfocus" hidden>{% translate "Tout afficher" %}</button>
         <button type="button" class="btn btn--ghost btn--small" id="btn-fit">{% translate "Recadrer" %}</button>
         <button type="button" class="btn btn--ghost btn--small" id="btn-png">{% translate "Exporter en PNG" %}</button>

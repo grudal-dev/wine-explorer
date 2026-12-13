@@ -6420,3 +6420,18 @@ msgstr "Molecules link aromas to wines: a well-chosen molecule or aroma warms th
 
 msgid "Voir les molécules"
 msgstr "See the molecules"
+
+msgid "Filtres"
+msgstr "Filters"
+
+msgid "Le même vin pour tout le monde"
+msgstr "The same wine for everyone"
+
+msgid "Une seule partie, comptée au classement."
+msgstr "One game only, counted in the rankings."
+
+msgid "essais"
+msgstr "attempts"
+
+msgid "Toutes les couleurs"
+msgstr "All colours"

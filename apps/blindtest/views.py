@@ -77,9 +77,16 @@ def home(request):
     recent = owned_games(request).select_related("profile")[:6]
     today = timezone.localdate()
     daily = owned_games(request).filter(mode=Game.Mode.DAILY, day=today).first()
+    from apps.accounts.daily import next_reset  # import local : accounts.daily importe ce module
+
+    daily_color = ""
+    if WineProfile.objects.exists():
+        daily_color = engine.daily_profile(today).color  # la robe est déjà annoncée en accueil
     return render(request, "blindtest/home.html", {
         "recent": recent, "daily": daily, "board": leaderboard(today),
         "colors": Color.choices, "max_attempts": settings.BLINDTEST_MAX_ATTEMPTS,
+        "reset_at": next_reset(), "streak": share.streak_for(owned_games(request), today),
+        "daily_color": daily_color,
     })
 
 

@@ -40,14 +40,15 @@
       { selector: "node", style: {
         "label": "data(label)", "font-family": "Inter, system-ui, sans-serif", "font-size": 11,
         "color": COLORS.ink, "text-valign": "bottom", "text-margin-y": 4,
-        "text-background-color": "#ECECE6", "text-background-opacity": 0.85, "text-background-padding": 2,
+        "text-background-color": "#F3EFE7", "text-background-opacity": 0.85, "text-background-padding": 2,
         "min-zoomed-font-size": 8, "width": "mapData(degree, 0, 30, 14, 46)", "height": "mapData(degree, 0, 30, 14, 46)",
         "background-color": COLORS.ink, "border-width": 0, "transition-property": "opacity", "transition-duration": "150ms",
       }},
       { selector: "node[type='region']", style: { "background-color": COLORS.region, "shape": "round-rectangle",
         "font-size": 13, "font-weight": 600, "min-zoomed-font-size": 0, "width": "mapData(degree, 0, 30, 26, 60)", "height": "mapData(degree, 0, 30, 18, 40)" }},
+      { selector: "node.label-off", style: { "text-opacity": 0 }},
       { selector: "node[type='appellation']", style: { "background-color": COLORS.appellation }},
-      { selector: "node[degree >= 7]", style: { "min-zoomed-font-size": 0, "font-weight": 600 }},
+      { selector: "node[degree >= 7]", style: { "min-zoomed-font-size": 6, "font-weight": 600 }},
       { selector: "node[type='profile']", style: { "border-width": 2, "border-color": COLORS.ink,
         "width": 16, "height": 16, "font-size": 10 }},
       { selector: "node[type='profile'][wine='rouge']", style: { "background-color": COLORS.rouge }},
@@ -83,6 +84,26 @@
       { selector: "node.path-extra", style: { "border-style": "dashed", "width": 18, "height": 18 }},
     ],
   });
+
+  // Lisibilité : les noms de régions gardent une taille lisible à l'écran quel que soit le zoom ;
+  // les autres noms n'apparaissent qu'en zoomant (min-zoomed-font-size), pour ne pas faire de bouillie.
+  let labelFrame = 0;
+  function scaleLabels() {
+    labelFrame = 0;
+    const z = cy.zoom();
+    const screen = (px, cap) => Math.min(cap, Math.max(px, px / z));
+    cy.batch(() => {
+      // Vue d'ensemble : seules les régions les plus reliées gardent leur nom, les autres apparaissent en zoomant.
+      const minDegree = z < 0.45 ? 6 : z < 0.7 ? 3 : 0;
+      cy.nodes("[type='region']").forEach((n) => {
+        n.style({ "font-size": screen(13, 90), "text-margin-y": screen(4, 24) });
+        n.toggleClass("label-off", n.degree() < minDegree);
+      });
+      cy.nodes("[type='family']").style({ "font-size": screen(12, 80) });
+    });
+  }
+  cy.on("zoom", () => { if (!labelFrame) labelFrame = requestAnimationFrame(scaleLabels); });
+  cy.on("layoutstop", scaleLabels);
 
   function layoutOptions(name) {
     const base = { animate: !reduceMotion, animationDuration: 450, fit: true, padding: 40 };
@@ -240,7 +261,7 @@
   document.getElementById("btn-fit").addEventListener("click", () => cy.animate({ fit: { padding: 40 } }, { duration: reduceMotion ? 0 : 300 }));
   document.getElementById("btn-png").addEventListener("click", () => {
     const a = document.createElement("a");
-    a.href = cy.png({ full: true, scale: 2, bg: "#ECECE6" });
+    a.href = cy.png({ full: true, scale: 2, bg: "#F3EFE7" });
     a.download = "wine-explorer-graphe.png";
     a.click();
   });

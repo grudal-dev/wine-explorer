@@ -18,7 +18,7 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const C = {
-    ink: "#23262F", ink2: "#5B5F69", paper: "#F8F8F4", rule: "#C9C9BF",
+    ink: "#23262F", ink2: "#5B5F69", paper: "#FCFAF6", rule: "#C9C9BF",
     molecule: "#2E6E6A", rouge: "#6B1730", blanc: "#D9C36A", rose: "#E59A8E",
     grape: "#7F9248", style: "#3B5878", color: "#8DA2BA", aroma: "#C99A3D", universal: "#B9B9AF",
     garnet: "#7A1F3D",
@@ -46,7 +46,7 @@
       { selector: "node", style: {
         "label": "data(label)", "font-family": "Inter, system-ui, sans-serif", "font-size": 13.5, "color": C.ink,
         "text-valign": "center", "text-wrap": "wrap", "text-max-width": 170, "line-height": 1.25,
-        "text-background-color": "#F8F8F4", "text-background-opacity": 0.92, "text-background-padding": 3,
+        "text-background-color": "#FCFAF6", "text-background-opacity": 0.92, "text-background-padding": 3,
         "text-background-shape": "roundrectangle",
         "width": 18, "height": 18, "border-width": 0,
         "transition-property": "opacity, border-width", "transition-duration": "160ms",
@@ -1294,7 +1294,7 @@
 
   document.getElementById("mol-png").addEventListener("click", () => {
     const a = document.createElement("a");
-    a.href = cy.png({ full: true, scale: 2, bg: "#F8F8F4" });
+    a.href = cy.png({ full: true, scale: 2, bg: "#FCFAF6" });
     a.download = `wine-explorer-molecules-${(state.start.split(":")[1] || "graphe")}.png`;
     a.click();
   });
