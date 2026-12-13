@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n terroirs_i18n %}
+{% load i18n terroirs_i18n static %}
 {% block title %}{% translate "Blind test" %}{% endblock %}
 {% block description %}{% translate "Un vin mystère, quelques indices : retrouvez sa région, son appellation et ses cépages en un nombre limité d'essais." %}{% endblock %}
 {% block content %}
@@ -8,32 +8,42 @@
     <h1>{% translate "Blind test" %}</h1>
     <p class="lede">{% blocktranslate trimmed with max_attempts=max_attempts %}Un vin mystère vous est servi. Vous voyez sa robe, sa structure en bouche et ses premiers arômes. Retrouvez sa région, son appellation et ses cépages principaux. Vous avez {{ max_attempts }} essais ; chaque essai infructueux dévoile un nouvel indice.{% endblocktranslate %}</p>
 
-    <div class="grid grid--2 section">
-      <form class="entry" method="post" action="{% url 'blindtest:start' %}">{% csrf_token %}
-        <input type="hidden" name="mode" value="daily">
-        <h3>{% translate "Défi du jour" %}</h3>
-        <p>{% translate "Le même vin pour tout le monde aujourd'hui. Une seule partie, comptée au classement." %}</p>
+    <form class="challenge section" method="post" action="{% url 'blindtest:start' %}">{% csrf_token %}
+      <input type="hidden" name="mode" value="daily">
+      {% if daily_color %}<div class="challenge__glass">{% include "partials/_stem_glass.html" with color=daily_color %}</div>{% endif %}
+      <div class="challenge__body">
+        <p class="challenge__kicker">{% translate "Défi du jour" %}</p>
+        <h2 class="challenge__title">{% translate "Le même vin pour tout le monde" %}</h2>
+        <p>{% translate "Une seule partie, comptée au classement." %}</p>
+        <ul class="challenge__facts">
+          <li><strong>{{ max_attempts }}</strong> {% translate "essais" %}</li>
+          <li>{% translate "Prochain vin dans" %} <strong><time class="daily__clock" datetime="{{ reset_at|date:'c' }}" data-deadline="{{ reset_at|date:'c' }}">{{ reset_at|timeuntil }}</time></strong></li>
+          {% if streak > 1 %}<li class="streak">{% blocktranslate trimmed count days=streak %}Série : {{ days }} jour d'affilée{% plural %}Série : {{ days }} jours d'affilée{% endblocktranslate %}</li>{% endif %}
+        </ul>
         {% if daily %}
-          <p class="small" style="margin-top:.8rem">{% if daily.is_over %}{% blocktranslate trimmed with get_status_display=daily.get_status_display|lower score=daily.score %}Partie terminée : {{ get_status_display }}, {{ score }} points.{% endblocktranslate %}{% else %}{% translate "Partie en cours." %}{% endif %}</p>
-          <button class="btn" type="submit" style="margin-top:1rem">{% if daily.is_over %}{% translate "Revoir ma partie" %}{% else %}{% translate "Reprendre" %}{% endif %}</button>
+          <p class="small challenge__status">{% if daily.is_over %}{% blocktranslate trimmed with get_status_display=daily.get_status_display|lower score=daily.score %}Partie terminée : {{ get_status_display }}, {{ score }} points.{% endblocktranslate %}{% else %}{% translate "Partie en cours." %}{% endif %}</p>
+          <button class="btn btn--big{% if daily.is_over %} btn--ghost{% endif %}" type="submit">{% if daily.is_over %}{% translate "Revoir ma partie" %}{% else %}{% translate "Reprendre" %}{% endif %}</button>
         {% else %}
-          <button class="btn" type="submit" style="margin-top:1rem">{% translate "Jouer le défi du jour" %}</button>
+          <button class="btn btn--big" type="submit">{% translate "Jouer le défi du jour" %}</button>
         {% endif %}
-      </form>
-      <form class="entry" method="post" action="{% url 'blindtest:start' %}">{% csrf_token %}
-        <input type="hidden" name="mode" value="free">
+      </div>
+    </form>
+
+    <form class="practice" method="post" action="{% url 'blindtest:start' %}">{% csrf_token %}
+      <input type="hidden" name="mode" value="free">
+      <div class="practice__text">
         <h3>{% translate "Partie libre" %}</h3>
-        <p>{% translate "Un vin tiré au hasard, autant de fois que vous voulez. Pour s'entraîner." %}</p>
-        <div class="field" style="margin-top:.8rem">
-          <label for="color">{% translate "Couleur" %}</label>
-          <select id="color" name="color" class="input">
-            <option value="">{% translate "Toutes" %}</option>
-            {% for key, label in colors %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
-          </select>
-        </div>
+        <p class="small">{% translate "Un vin tiré au hasard, autant de fois que vous voulez. Pour s'entraîner." %}</p>
+      </div>
+      <div class="practice__controls">
+        <label class="visually-hidden" for="color">{% translate "Couleur" %}</label>
+        <select id="color" name="color" class="input">
+          <option value="">{% translate "Toutes les couleurs" %}</option>
+          {% for key, label in colors %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+        </select>
         <button class="btn btn--ghost" type="submit">{% translate "Servir un vin au hasard" %}</button>
-      </form>
-    </div>
+      </div>
+    </form>
 
     {% if recent %}
     <section class="section">
@@ -73,3 +83,4 @@
   </aside>
 </div>
 {% endblock %}
+{% block scripts %}<script src="{% static 'js/countdown.js' %}" defer></script>{% endblock %}

@@ -10,12 +10,12 @@
 @font-face { font-family: "Inter"; src: url("../vendor/fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 
 :root {
-  --chalk: #ECECE6;
-  --paper: #F8F8F4;
+  --chalk: #F3EFE7;
+  --paper: #FCFAF6;
   --ink: #23262F;
   --ink-2: #50545E;
   --ink-3: #686C75;
-  --rule: #D4D4CB;
+  --rule: #DDD5C8;
   --garnet: #7A1F3D;
   --garnet-2: #5E1630;
   --garnet-wash: #F1E3E7;
@@ -1318,3 +1318,67 @@ body.map-is-full { overflow: hidden; }
 .duel-sig__none { color: var(--ink-3); font-size: var(--step--1); max-width: 34ch; }
 .method-note summary { cursor: pointer; }
 .method-note p { margin-top: .5rem; }
+
+
+/* ── Refonte : verre à pied, défi du jour, petites retouches ─────────────── */
+
+/* Verre de profil (partials/_stem_glass.html) */
+.stem-glass { display: block; width: 100%; height: auto; overflow: visible; }
+.stem-glass__bowl, .stem-glass__rim, .stem-glass__stem, .stem-glass__foot {
+  fill: none; stroke: rgba(35,38,47,.55); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.stem-glass__foot { fill: rgba(255,255,255,.5); }
+.stem-glass__shine { fill: none; stroke: rgba(255,255,255,.75); stroke-width: 4; stroke-linecap: round; }
+.stem-glass__shadow { fill: rgba(35,38,47,.12); }
+.stem-glass--rouge .stem-glass__wine-hi { stop-color: #9E2F50; } .stem-glass--rouge .stem-glass__wine-lo { stop-color: #4A0F22; }
+.stem-glass--rouge .stem-glass__surface { fill: #B4486A; }
+.stem-glass--blanc .stem-glass__wine-hi { stop-color: #F6E7A6; } .stem-glass--blanc .stem-glass__wine-lo { stop-color: #CFAE4E; }
+.stem-glass--blanc .stem-glass__surface { fill: #FBF0C4; }
+.stem-glass--rose .stem-glass__wine-hi { stop-color: #F6C4B8; } .stem-glass--rose .stem-glass__wine-lo { stop-color: #D97C6B; }
+.stem-glass--rose .stem-glass__surface { fill: #FAD6CD; }
+.stem-glass--vide .stem-glass__liquid { display: none; }
+.stem-glass--vide .stem-glass__bowl, .stem-glass--vide .stem-glass__rim,
+.stem-glass--vide .stem-glass__stem, .stem-glass--vide .stem-glass__foot { stroke: var(--ink-3); stroke-width: 1.6; }
+@media (prefers-reduced-motion: no-preference) {
+  .stem-glass__liquid { animation: stem-swirl 7s ease-in-out infinite; transform-origin: 100px 140px; }
+  @keyframes stem-swirl { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-4deg) translateY(2px); } }
+}
+
+.hero__glass { width: 100%; max-width: 230px; justify-self: center; }
+@media (max-width: 860px) { .hero--games .hero__glass { display: none; } }
+
+/* Vin de la semaine : sur téléphone, le petit verre ne chevauche plus le titre */
+@media (max-width: 560px) { .weekly__glass { display: none; } }
+
+/* Blind test : le défi du jour en vedette, la partie libre en second */
+.challenge { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.25rem); align-items: center;
+  padding: clamp(1.25rem, 3vw, 2rem); background: var(--paper); border: 1px solid var(--rule); border-top: 4px solid var(--garnet);
+  border-radius: var(--radius-m); box-shadow: 0 14px 34px -22px rgba(74,15,34,.45); }
+.challenge__glass { width: 100%; }
+.challenge__kicker { margin: 0 0 .25rem; font: 600 var(--step--1)/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--garnet); }
+.challenge__title { margin: 0 0 .35rem; font-size: var(--step-3); line-height: 1.1; }
+.challenge__body > p { margin: 0; color: var(--ink-2); }
+.challenge__facts { list-style: none; padding: 0; margin: 1rem 0 1.25rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.challenge__facts li { padding: .3rem .75rem; border-radius: 999px; background: var(--garnet-wash); font-size: var(--step--1); color: var(--ink); }
+.challenge__status { margin: 0 0 .75rem !important; }
+.practice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem;
+  margin-top: 1rem; padding: 1rem 1.25rem; border: 1px solid var(--rule); border-radius: var(--radius-m); }
+.practice h3 { margin: 0 0 .15rem; }
+.practice p { margin: 0; color: var(--ink-2); }
+.practice__controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.practice__controls .input { width: auto; min-width: 11rem; }
+@media (max-width: 560px) {
+  .challenge { grid-template-columns: 1fr; }
+  .challenge__glass { display: none; }
+  .challenge .btn--big { width: 100%; }
+  .practice__controls, .practice__controls .input, .practice__controls .btn { width: 100%; }
+}
+
+/* Trouve mon vin : cinq verres vides en attente, plutôt qu'un cadre en pointillés */
+.nose-empty { border: 1px solid var(--rule); background: var(--paper); text-align: center; }
+.nose-empty__glasses { display: flex; justify-content: center; gap: clamp(.4rem, 2vw, 1rem); margin: 0 auto 1.25rem; }
+.nose-empty__glasses .stem-glass { width: clamp(2rem, 5vw, 2.8rem); opacity: .7; }
+.nose-empty p { max-width: 46ch; margin-inline: auto; }
+
+/* Graphe : raccourci vers les filtres sur téléphone */
+.stage-bar__filters { display: none; }
+@media (max-width: 720px) { .stage-bar__filters { display: inline-flex; } }

@@ -2,6 +2,7 @@
 {% if unknown %}<p class="guess-error">{% blocktranslate trimmed with s=unknown|pluralize unknown=unknown|join:", " %}Descripteur{{ s }} non reconnu{{ s }} : {{ unknown }}.{% endblocktranslate %}</p>{% endif %}
 {% if not has_query %}
   <div class="nose-empty">
+    <div class="nose-empty__glasses" aria-hidden="true">{% for i in "12345" %}{% include "partials/_stem_glass.html" with color="vide" %}{% endfor %}</div>
     <h2>{% translate "Cinq vins vous attendent" %}</h2>
     <p class="muted">{% translate "Commencez par l'arôme le plus net, puis ajoutez la bouche : un vin vif et léger ou puissant et tannique, ça départage vite. Deux ou trois descripteurs suffisent souvent à reconnaître une appellation." %}</p>
   </div>

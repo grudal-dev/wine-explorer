@@ -51,7 +51,7 @@
       { selector: "node", style: {
         "label": "data(label)", "font-family": "Inter, system-ui, sans-serif", "font-size": pt(12), "font-weight": 500,
         "color": "#23262F", "text-valign": "bottom", "text-margin-y": pt(4),
-        "text-background-color": "#F8F8F4", "text-background-opacity": 0.88, "text-background-padding": pt(2),
+        "text-background-color": "#FCFAF6", "text-background-opacity": 0.88, "text-background-padding": pt(2),
         "text-background-shape": "roundrectangle",
         "width": px(12), "height": px(12), "background-color": "data(color)", "border-width": px(1), "border-color": "#23262F",
         "transition-property": "opacity, width, height, border-width", "transition-duration": "150ms",
@@ -412,7 +412,7 @@
   });
   document.getElementById("map-png").addEventListener("click", () => {
     const a = document.createElement("a");
-    a.href = cy.png({ full: true, scale: 2, bg: "#F8F8F4" });
+    a.href = cy.png({ full: true, scale: 2, bg: "#FCFAF6" });
     a.download = "wine-explorer-carte-des-gouts.png";
     a.click();
   });
